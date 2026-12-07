@@ -21,6 +21,7 @@ import { InboxView } from './components/InboxView';
 import { CommandPalette } from './components/CommandPalette';
 import { TeamView } from './components/TeamView';
 import { ReleaseView } from './components/ReleaseView';
+import { ExportFoodIntegrationsButton } from './components/ExportFoodIntegrationsButton';
 import { CreateIssueModal } from './components/CreateIssueModal';
 import { localWatches, useLocalWatches } from './utils/localWatches';
 import { Login } from './components/Login';
@@ -361,16 +362,12 @@ function AuthenticatedApp({ onLogout }: { onLogout: () => void }) {
           },
         ]
       : []),
-    ...(toIntegrate.length
-      ? [
-          {
-            id: 'integrate' as Tab,
-            label: 'Para integrar',
-            icon: <GitMerge size={15} />,
-            count: toIntegrate.length,
-          },
-        ]
-      : []),
+    {
+      id: 'integrate',
+      label: 'Para integrar',
+      icon: <GitMerge size={15} />,
+      count: toIntegrate.length || undefined,
+    },
     {
       id: 'monitoring',
       label: 'Monitoramento',
@@ -400,12 +397,7 @@ function AuthenticatedApp({ onLogout }: { onLogout: () => void }) {
     { label: null, ids: ['inbox', 'dashboard', 'myday', 'kanban', 'sprints', 'calendar'] },
     {
       label: 'Fila',
-      ids: [
-        'review',
-        ...(toTest.length ? ['test' as Tab] : []),
-        ...(toIntegrate.length ? ['integrate' as Tab] : []),
-        'monitoring',
-      ],
+      ids: ['review', ...(toTest.length ? ['test' as Tab] : []), 'integrate', 'monitoring'],
     },
     { label: 'Descoberta', ids: ['authored', 'watched'] },
     { label: 'Colaboração', ids: ['people', 'team', 'release', 'meetings'] },
@@ -862,13 +854,16 @@ function AuthenticatedApp({ onLogout }: { onLogout: () => void }) {
               path="/integrate"
               element={
                 <div className="max-w-6xl mx-auto">
-                  <div className="mb-4">
-                    <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
-                      Para integrar
-                    </h2>
-                    <p className="text-sm text-slate-500 mt-0.5">
-                      Suas tarefas em Pendente Integração.
-                    </p>
+                  <div className="mb-4 flex items-start justify-between gap-4">
+                    <div>
+                      <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
+                        Para integrar
+                      </h2>
+                      <p className="text-sm text-slate-500 mt-0.5">
+                        Suas tarefas em Pendente Integração.
+                      </p>
+                    </div>
+                    <ExportFoodIntegrationsButton />
                   </div>
                   <IssueListView
                     issues={toIntegrate}

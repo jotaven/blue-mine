@@ -242,6 +242,14 @@ export const redmineApi = {
     return data.issues;
   },
 
+  // Todas as tarefas (abertas e fechadas) de um projeto e subprojetos — para relatórios
+  getAllProjectIssues: async (projectId: number): Promise<Issue[]> => {
+    const { data } = await api.get('/issues/by-project', {
+      params: { project_id: projectId, status_id: '*' },
+    });
+    return data.issues;
+  },
+
   getIssuesByIds: async (ids: number[]): Promise<Issue[]> => {
     if (!ids.length) return [];
     const { data } = await api.get('/issues/by-ids', {

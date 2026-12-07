@@ -139,7 +139,9 @@ router.get(
   '/issues/by-project',
   handle(async (req, res) => {
     const projectId = req.query.project_id;
-    const params = { status_id: 'open' };
+    // status_id opcional ('*' = todas, inclusive fechadas — usado na exportação de progresso)
+    const statusId = req.query.status_id === '*' ? '*' : 'open';
+    const params = { status_id: statusId };
     if (projectId) params.project_id = projectId;
     const issues = await fetchAllIssues(makeRedmine(req), params);
     res.json({ issues, total_count: issues.length });
